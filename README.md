@@ -16,7 +16,7 @@ O objetivo da dinâmica é demonstrar o abismo entre o **"prompting ingênuo em 
 ## 📂 Estrutura do Repositório (Boilerplate do Aluno)
 
 ```text
-agile-trends-2026-context-engineering-boilerplate/
+andaime-cognitivo/
 ├── .gitignore                         --> Configurado para omitir a pasta gabaritos/ local do instrutor
 ├── LICENSE
 ├── README.md                          --> Guia de onboarding e instruções do workshop
@@ -58,8 +58,8 @@ agile-trends-2026-context-engineering-boilerplate/
 
 1. **Clone este repositório:**
 ```bash
-git clone https://github.com/<seu-usuario>/agile-trends-2026-context-engineering-boilerplate.git
-cd agile-trends-2026-context-engineering-boilerplate
+git clone https://github.com/johnnyseabra/andaime-cognitivo.git
+cd andaime-cognitivo
 ```
 
 2. **Crie e ative um ambiente virtual:**
@@ -139,7 +139,7 @@ pytest tests/test_refund_engine.py
 Os prompts de `templates/` e `skills/` foram feitos para copiar e colar em qualquer LLM. No Claude Code, o mesmo fluxo existe como plugin, em [plugin/](plugin/README.md), com skills agnósticas de caso e gates executáveis de aprovação humana:
 
 ```
-/plugin marketplace add johnnyseabra/agile-trends-2026-context-engineering-boilerplate
+/plugin marketplace add johnnyseabra/andaime-cognitivo
 /plugin install andaime-cognitivo@andaime-cognitivo
 ```
 
@@ -150,7 +150,7 @@ Depois, rode `/andaime-bdd 01-motor-cancelamento`, `/andaime-clupir …`, `/anda
 ## 🛠️ Expansão para Novos Estudos de Caso
 
 Para utilizar esta mesma engenharia de contexto em novos projetos ou desafios:
-1. Duplique o arquivo [case/00-requisito-bruto-stub-template.md](file:///c:/Users/johnn/Github/agile-trends-2026-context-engineering-boilerplate/case/00-requisito-bruto-stub-template.md) com o nome do seu novo caso (ex: `case/02-novo-desafio.md`).
+1. Duplique o arquivo [case/00-requisito-bruto-stub-template.md](case/00-requisito-bruto-stub-template.md) com o nome do seu novo caso (ex: `case/02-novo-desafio.md`).
 2. Escreva o seu novo requisito bruto.
 3. Execute a sequência dos prompts de `templates/` apontando para o novo caso.
 

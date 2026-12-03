@@ -20,7 +20,7 @@ case/<caso>.md ─▶ /andaime-bdd ─▶ [humano aprova] ─▶ /andaime-clupir
 No Claude Code:
 
 ```
-/plugin marketplace add johnnyseabra/agile-trends-2026-context-engineering-boilerplate
+/plugin marketplace add johnnyseabra/andaime-cognitivo
 /plugin install andaime-cognitivo@andaime-cognitivo
 ```
 
