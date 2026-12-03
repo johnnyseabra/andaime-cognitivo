@@ -134,6 +134,19 @@ pytest tests/test_refund_engine.py
 
 ---
 
+## 🧩 Usando com Claude Code (plugin `andaime-cognitivo`)
+
+Os prompts de `templates/` e `skills/` foram feitos para copiar e colar em qualquer LLM. No Claude Code, o mesmo fluxo existe como plugin, em [plugin/](plugin/README.md), com skills agnósticas de caso e gates executáveis de aprovação humana:
+
+```
+/plugin marketplace add johnnyseabra/agile-trends-2026-context-engineering-boilerplate
+/plugin install andaime-cognitivo@andaime-cognitivo
+```
+
+Depois, rode `/andaime-bdd 01-motor-cancelamento`, `/andaime-clupir …`, `/andaime-red …` e `/andaime-green …`. Para ligar os gates, crie a pasta `.andaime/`: veja [plugin/README.md](plugin/README.md).
+
+---
+
 ## 🛠️ Expansão para Novos Estudos de Caso
 
 Para utilizar esta mesma engenharia de contexto em novos projetos ou desafios:

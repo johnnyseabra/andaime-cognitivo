@@ -1,0 +1,16 @@
+{
+  "name": "andaime-cognitivo",
+  "owner": {
+    "name": "João Seabra"
+  },
+  "metadata": {
+    "description": "Engenharia de Contexto em 4 fases (BDD → CLUPIR → TDD RED → GREEN) com gates executáveis para agentes de IA."
+  },
+  "plugins": [
+    {
+      "name": "andaime-cognitivo",
+      "source": "./plugin",
+      "description": "Skills de BDD, seleção de diagramas pelo CLUPIR, TDD RED e GREEN, com hook que exige aprovação humana da spec e trava os testes aprovados."
+    }
+  ]
+}

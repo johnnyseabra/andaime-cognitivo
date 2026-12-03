@@ -19,6 +19,9 @@ src/*
 tests/*
 !tests/**/.gitkeep
 
+# Registros locais de aprovação dos gates do plugin (criados pelo humano durante o workshop)
+.andaime/
+
 # ==========================================
 # AMBIENTE VIRTUAL E DEPENDÊNCIAS PYTHON
 # ==========================================
