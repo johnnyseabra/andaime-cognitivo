@@ -1,5 +1,5 @@
 {
-  "description": "Gates do andaime cognitivo: aprovações em .andaime/ são do humano; sem spec aprovada não se escreve em src/ ou tests/; com testes travados não se edita tests/. Só age em projetos com a pasta .andaime/.",
+  "description": "Gates do andaime cognitivo: aprovações em .andaime/ são do humano; sem spec aprovada não se escreve em src/ ou tests/; com spec aprovada, BDD e diagramas ficam congelados; com testes travados não se edita tests/. Só age em projetos com a pasta .andaime/.",
   "hooks": {
     "PreToolUse": [
       {

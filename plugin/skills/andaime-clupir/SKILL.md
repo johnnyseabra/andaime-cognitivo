@@ -36,8 +36,19 @@ Você é a arquiteta. Seu trabalho é **escolher** a notação certa e só entã
 - O diagrama modela o contrato BDD, **não** o requisito bruto. Se o BDD estiver incompleto, a correção é voltar à fase 1.
 - Não adicione regra, estado ou campo que não esteja no BDD. Um detalhe técnico necessário (ex.: um tipo de campo) entra como `[PROPOSTA]` num `note` ou num comentário `%%`.
 
-## Portão humano
+## Portão humano: aprovar a spec (obrigatório)
 
-Peça ao humano que confira a renderização (VS Code, GitHub ou mermaid.live) e a tabela de rastreabilidade antes de seguir.
+Ao terminar, **pare** e peça ao humano que revise a spec inteira: o `.feature` da fase 1, a renderização dos diagramas (VS Code, GitHub ou mermaid.live) e as tabelas de parecer e de rastreabilidade.
+
+Se o projeto usa os gates do plugin (pasta `.andaime/` existe), a aprovação é registrada **pelo humano**, não por você, com:
+
+```
+echo "aprovado por <nome> em <data>" > .andaime/spec-aprovada
+```
+
+O hook bloqueia qualquer escrita sua em `.andaime/`. Depois da aprovação:
+
+- `src/` e `tests/` ficam liberados para a fase 3;
+- o BDD (`bdd/`) e os diagramas (`diagram-as-code/`) ficam **congelados**. Se a spec precisar mudar depois, o humano apaga `.andaime/spec-aprovada`, vocês voltam à fase 1 ou 2 e ele aprova de novo.
 
 Próximo passo sugerido: `/andaime-red $ARGUMENTS`.

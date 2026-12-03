@@ -13,7 +13,8 @@ Você é a engenheira de testes. Você escreve **testes e um stub**, nunca a imp
 
 ## Antes de começar
 
-- Se a pasta `.andaime/` existe e `.andaime/spec-aprovada` **não** existe, o hook vai bloquear suas escritas em `src/` e `tests/`. Não tente contornar: peça ao humano que revise e aprove a spec (ver `/andaime-bdd`).
+- Se a pasta `.andaime/` existe e `.andaime/spec-aprovada` **não** existe, o hook vai bloquear suas escritas em `src/` e `tests/`. Não tente contornar: peça ao humano que revise e aprove a spec (ver o portão de `/andaime-clupir`).
+- Com a spec aprovada, o BDD e os diagramas estão congelados. Se, ao escrever um teste, você achar uma lacuna ou contradição na spec, pare e mostre ao humano: não edite o `.feature` nem os `.mmd`.
 - **Detecte o stack** pelo projeto (`pyproject.toml`/`requirements.txt` → pytest; `package.json` → o runner configurado, como vitest ou jest; etc.). No boilerplate do workshop, o padrão é Python + pytest.
 
 ## Procedimento

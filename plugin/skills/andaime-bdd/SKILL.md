@@ -37,12 +37,8 @@ Você é a analista de requisitos. Seu único trabalho nesta fase é transformar
 
 ## Portão humano (obrigatório)
 
-Ao terminar, **pare** e peça ao humano que revise o `.feature`, em especial cada `[PROPOSTA]`. Diga que, se o projeto usa os gates do plugin (pasta `.andaime/` existe), a aprovação é registrada **pelo humano**, não por você, com:
+Ao terminar, **pare** e peça ao humano que revise o `.feature`, em especial cada `[PROPOSTA]`, e decida cada uma. Ajuste o `.feature` com as decisões dele.
 
-```
-echo "aprovado por <nome> em <data>" > .andaime/spec-aprovada
-```
-
-O hook do plugin bloqueia qualquer escrita sua em `.andaime/`. Enquanto a spec não estiver aprovada, ele também bloqueia escrita em `tests/` e `src/`.
+A aprovação formal da spec **ainda não** acontece aqui: ela vem ao fim da fase 2, quando o humano revisa o BDD e os diagramas juntos (ver `/andaime-clupir`). Se o projeto usa os gates do plugin (pasta `.andaime/` existe), o hook bloqueia escrita em `src/` e `tests/` até essa aprovação.
 
 Próximo passo sugerido: `/andaime-clupir $ARGUMENTS`.

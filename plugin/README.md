@@ -3,8 +3,8 @@
 As 4 fases da Engenharia de Contexto viram skills, e as aprovações humanas viram gates executáveis.
 
 ```
-case/<caso>.md ─▶ /andaime-bdd ─▶ [humano aprova] ─▶ /andaime-clupir ─▶ /andaime-red ─▶ [humano trava] ─▶ /andaime-green
-                   bdd/*.feature                     diagram-as-code/   tests/ + stub     .andaime/          src/
+case/<caso>.md ─▶ /andaime-bdd ─▶ /andaime-clupir ─▶ [humano aprova a spec] ─▶ /andaime-red ─▶ [humano trava os testes] ─▶ /andaime-green
+                   bdd/*.feature   diagram-as-code/   .andaime/spec-aprovada     tests/ + stub   .andaime/testes-travados    src/
 ```
 
 | Camada | Skill | O que delimita |
@@ -32,19 +32,33 @@ Os gates só agem em projetos que têm a pasta `.andaime/`. **Quem cria a pasta 
 
 ```
 mkdir .andaime                                              # liga os gates
-echo "aprovado por <nome> em <data>" > .andaime/spec-aprovada    # depois de revisar BDD + diagramas
-echo "aprovado por <nome> em <data>" > .andaime/testes-travados  # depois de revisar os testes RED
+echo "aprovado por <nome> em <data>" > .andaime/spec-aprovada    # fim da fase 2: depois de revisar BDD + diagramas
+echo "aprovado por <nome> em <data>" > .andaime/testes-travados  # fim da fase 3: depois de revisar os testes RED
 ```
+
+Crie esses arquivos num terminal seu, fora da conversa com o agente: o hook bloqueia o agente de escrever em `.andaime/`.
 
 | Situação | O hook bloqueia |
 |---|---|
 | Sempre | o agente escrever ou apagar qualquer coisa em `.andaime/` |
 | Sem `spec-aprovada` | escrita em `src/` e `tests/` (BDD e diagramas continuam livres) |
-| Com `testes-travados` | qualquer edição em `tests/` |
+| Com `spec-aprovada` | escrita em `bdd/` e `diagram-as-code/`: a spec aprovada fica congelada. Para mudá-la, apague `spec-aprovada`, volte à fase 1 ou 2 e aprove de novo |
+| Com `testes-travados` | escrita em `tests/` |
 
-Para usar outros diretórios, crie `.andaime/config.json`, por exemplo: `{"src": "app", "tests": "spec"}`.
+Detalhes:
 
-Em Bash e PowerShell, a checagem é **heurística**: pega `sed -i`, `>`, `tee`, `git checkout`, `Set-Content` e similares quando apontam para os caminhos protegidos. Ela barra o desvio comum, não um ataque deliberado. A garantia forte continua sendo a revisão humana e a CI.
+- **Raiz do projeto:** o hook sobe a partir do diretório corrente até achar `.andaime/` (ou usa `CLAUDE_PROJECT_DIR`), então um `cd src` do agente não desliga os gates. Num git worktree dentro do projeto (ex.: `.claude/worktrees/x`), os diretórios do worktree também são protegidos.
+- **Maiúsculas:** no Windows e no macOS, `Tests/` e `tests/` são o mesmo diretório para o gate.
+- **Falha fechada:** com `.andaime/` presente, um `config.json` inválido ou um erro interno do hook bloqueiam as escritas (comandos só de leitura continuam passando no caso do config) e a mensagem diz o motivo.
+- **Requisito:** o hook roda com `node` (18+), que precisa estar no PATH. Sem Node o Claude Code não consegue executar o hook e **os gates ficam desligados**; confira com `node --version` antes de usar.
+
+Para usar outros diretórios, crie `.andaime/config.json`. Cada chave aceita um texto ou uma lista de caminhos relativos à raiz; `spec` e `diagrams` aceitam lista vazia para desligar o congelamento:
+
+```json
+{"src": "app", "tests": ["spec", "e2e"], "spec": "features", "diagrams": "docs/diagramas"}
+```
+
+Em Bash e PowerShell, a checagem é uma **análise aproximada** do comando: segue `cd`, redirecionamentos (`>`, `>>`, `tee`), verbos que escrevem, movem ou apagam (`rm`, `mv`, `cp`, `sed -i`, `perl -pi`, `Set-Content`, `Remove-Item` e aliases), git que reescreve a árvore (`checkout .`, `stash`, `reset --hard`, `apply`), formatadores com `--fix`/`--write`, e código inline (`python -c`, `node -e`, heredoc). Ela não enxerga o que um script em arquivo faz (`python gera.py`) nem caminhos montados em tempo de execução. Barra o desvio comum, não um ataque deliberado: a garantia forte continua sendo a revisão humana e a CI.
 
 Testes do hook (Node 18+):
 
