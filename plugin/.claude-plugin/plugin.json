@@ -1,0 +1,12 @@
+{
+  "name": "andaime-cognitivo",
+  "version": "1.0.0",
+  "description": "Andaimes cognitivos para agentes de IA: BDD (Gherkin) → diagramas escolhidos pelo modelo CLUPIR → testes RED → implementação GREEN, com gates executáveis de aprovação humana.",
+  "author": {
+    "name": "João Seabra"
+  },
+  "homepage": "https://github.com/johnnyseabra/andaime-cognitivo",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": ["bdd", "tdd", "mdd", "clupir", "diagram-as-code", "context-engineering", "guardrails"]
+}

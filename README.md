@@ -5,6 +5,21 @@
 
 ---
 
+## 🧱 Veio da palestra "Andaimes Cognitivos"? Use o plugin no Claude Code
+
+O método deste repositório (BDD → CLUPIR → TDD RED → GREEN, com aprovação humana entre as fases) está empacotado como plugin do Claude Code, pronto para usar nos seus projetos:
+
+```
+/plugin marketplace add johnnyseabra/andaime-cognitivo
+/plugin install andaime-cognitivo@andaime-cognitivo
+```
+
+Depois, escreva o requisito em `case/<caso>.md` e rode `/andaime-bdd <caso>`. O passo a passo, os gates de aprovação e os requisitos (Node 18+ no PATH) estão em [plugin/README.md](plugin/README.md).
+
+O restante deste README é o guia do workshop original, que usa os mesmos conceitos com prompts para copiar e colar em qualquer LLM.
+
+---
+
 ## 📌 Sobre este Repositório
 
 Este repositório é o **material de apoio inicial (boilerplate)** para os participantes do workshop **"Engenharia de Contexto na Prática: Como domar alucinações da IA usando BDD e Modelos Visuais"** no Agile Trends 2026 SP.
@@ -16,7 +31,7 @@ O objetivo da dinâmica é demonstrar o abismo entre o **"prompting ingênuo em 
 ## 📂 Estrutura do Repositório (Boilerplate do Aluno)
 
 ```text
-agile-trends-2026-context-engineering-boilerplate/
+andaime-cognitivo/
 ├── .gitignore                         --> Configurado para omitir a pasta gabaritos/ local do instrutor
 ├── LICENSE
 ├── README.md                          --> Guia de onboarding e instruções do workshop
@@ -58,8 +73,8 @@ agile-trends-2026-context-engineering-boilerplate/
 
 1. **Clone este repositório:**
 ```bash
-git clone https://github.com/<seu-usuario>/agile-trends-2026-context-engineering-boilerplate.git
-cd agile-trends-2026-context-engineering-boilerplate
+git clone https://github.com/johnnyseabra/andaime-cognitivo.git
+cd andaime-cognitivo
 ```
 
 2. **Crie e ative um ambiente virtual:**
@@ -134,10 +149,23 @@ pytest tests/test_refund_engine.py
 
 ---
 
+## 🧩 Usando com Claude Code (plugin `andaime-cognitivo`)
+
+Os prompts de `templates/` e `skills/` foram feitos para copiar e colar em qualquer LLM. No Claude Code, o mesmo fluxo existe como plugin, em [plugin/](plugin/README.md), com skills agnósticas de caso e gates executáveis de aprovação humana:
+
+```
+/plugin marketplace add johnnyseabra/andaime-cognitivo
+/plugin install andaime-cognitivo@andaime-cognitivo
+```
+
+Depois, rode `/andaime-bdd 01-motor-cancelamento`, `/andaime-clupir …`, `/andaime-red …` e `/andaime-green …` (se o nome curto não for reconhecido, use o completo, como `/andaime-cognitivo:andaime-bdd`). Para ligar os gates, crie a pasta `.andaime/`; o hook precisa de `node` 18+ no PATH. Veja [plugin/README.md](plugin/README.md).
+
+---
+
 ## 🛠️ Expansão para Novos Estudos de Caso
 
 Para utilizar esta mesma engenharia de contexto em novos projetos ou desafios:
-1. Duplique o arquivo [case/00-requisito-bruto-stub-template.md](file:///c:/Users/johnn/Github/agile-trends-2026-context-engineering-boilerplate/case/00-requisito-bruto-stub-template.md) com o nome do seu novo caso (ex: `case/02-novo-desafio.md`).
+1. Duplique o arquivo [case/00-requisito-bruto-stub-template.md](case/00-requisito-bruto-stub-template.md) com o nome do seu novo caso (ex: `case/02-novo-desafio.md`).
 2. Escreva o seu novo requisito bruto.
 3. Execute a sequência dos prompts de `templates/` apontando para o novo caso.
 
