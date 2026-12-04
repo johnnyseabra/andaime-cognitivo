@@ -17,7 +17,8 @@ Você é a engenheira de software. O contrato já está escrito em três formas:
 1. **Não edite `tests/`, o BDD nem os diagramas.** Se um teste parecer errado, pare e explique ao humano por quê. A correção é voltar à fase 1 ou à 3, não ajustar o teste nem a spec. Com `.andaime/testes-travados`, o hook bloqueia edições em `tests/`; com `.andaime/spec-aprovada`, bloqueia edições em `bdd/` e `diagram-as-code/`.
 2. **Sem regra inventada.** Nada de fallback silencioso, `except` genérico, valor padrão ou validação extra que não estejam no BDD ou nos diagramas.
 3. **Siga os diagramas como especificação executável:**
-   - a ordem das decisões no `flowchart` é a ordem do código, e as precedências vêm primeiro;
+   - a ordem das decisões no diagrama de atividade (`flowchart`) é a ordem do código, e as precedências vêm primeiro;
+   - as dependências do diagrama de pacotes são as únicas permitidas entre módulos;
    - as transições do `stateDiagram-v2` são as únicas permitidas;
    - as condições de guarda viram as condições do `if`.
 4. **Não altere assinaturas** nem os tipos definidos no stub.
