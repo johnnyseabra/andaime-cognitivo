@@ -1,6 +1,6 @@
 {
   "name": "andaime-cognitivo",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Andaimes cognitivos para agentes de IA: BDD (Gherkin) → diagramas escolhidos pelo modelo CLUPIR → testes RED → implementação GREEN, com gates executáveis de aprovação humana.",
   "author": {
     "name": "João Seabra"

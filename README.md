@@ -5,6 +5,21 @@
 
 ---
 
+## 🧱 Veio da palestra "Andaimes Cognitivos"? Use o plugin no Claude Code
+
+O método deste repositório (BDD → CLUPIR → TDD RED → GREEN, com aprovação humana entre as fases) está empacotado como plugin do Claude Code, pronto para usar nos seus projetos:
+
+```
+/plugin marketplace add johnnyseabra/andaime-cognitivo
+/plugin install andaime-cognitivo@andaime-cognitivo
+```
+
+Depois, escreva o requisito em `case/<caso>.md` e rode `/andaime-bdd <caso>`. O passo a passo, os gates de aprovação e os requisitos (Node 18+ no PATH) estão em [plugin/README.md](plugin/README.md).
+
+O restante deste README é o guia do workshop original, que usa os mesmos conceitos com prompts para copiar e colar em qualquer LLM.
+
+---
+
 ## 📌 Sobre este Repositório
 
 Este repositório é o **material de apoio inicial (boilerplate)** para os participantes do workshop **"Engenharia de Contexto na Prática: Como domar alucinações da IA usando BDD e Modelos Visuais"** no Agile Trends 2026 SP.
