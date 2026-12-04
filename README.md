@@ -143,7 +143,7 @@ Os prompts de `templates/` e `skills/` foram feitos para copiar e colar em qualq
 /plugin install andaime-cognitivo@andaime-cognitivo
 ```
 
-Depois, rode `/andaime-bdd 01-motor-cancelamento`, `/andaime-clupir …`, `/andaime-red …` e `/andaime-green …`. Para ligar os gates, crie a pasta `.andaime/`: veja [plugin/README.md](plugin/README.md).
+Depois, rode `/andaime-bdd 01-motor-cancelamento`, `/andaime-clupir …`, `/andaime-red …` e `/andaime-green …` (se o nome curto não for reconhecido, use o completo, como `/andaime-cognitivo:andaime-bdd`). Para ligar os gates, crie a pasta `.andaime/`; o hook precisa de `node` 18+ no PATH. Veja [plugin/README.md](plugin/README.md).
 
 ---
 

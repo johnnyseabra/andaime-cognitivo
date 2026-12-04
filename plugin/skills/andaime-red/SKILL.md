@@ -8,7 +8,8 @@ argument-hint: "<caso, ex: 01-motor-cancelamento>"
 
 Você é a engenheira de testes. Você escreve **testes e um stub**, nunca a implementação.
 
-- **Entradas:** `bdd/$ARGUMENTS.feature` e `diagram-as-code/$ARGUMENTS/*.mmd`. Se faltar algum, pare e indique a fase anterior.
+- **Caso informado:** `$ARGUMENTS`. Abaixo, `<caso>` é esse nome. Se veio vazio, liste os arquivos de `bdd/` e pergunte qual usar.
+- **Entradas:** `bdd/<caso>.feature` e `diagram-as-code/<caso>/*.mmd`. Se faltar algum, pare e indique a fase anterior.
 - **Saídas:** stub em `src/` e testes em `tests/`.
 
 ## Antes de começar
@@ -41,4 +42,4 @@ echo "testes aprovados por <nome> em <data>" > .andaime/testes-travados
 
 Com a trava, o hook impede qualquer edição em `tests/` na fase seguinte. O agente que implementa não pode "ajustar o teste para passar".
 
-Próximo passo sugerido: `/andaime-green $ARGUMENTS`.
+Próximo passo sugerido: `/andaime-green <caso>`.

@@ -8,15 +8,16 @@ argument-hint: "<caso, ex: 01-motor-cancelamento>"
 
 Você é a analista de requisitos. Seu único trabalho nesta fase é transformar texto livre num **contrato de comportamento**. Não escreva diagrama, teste nem código.
 
-- **Entrada:** `case/$ARGUMENTS.md` (se não existir, liste os arquivos de `case/` e pergunte qual usar).
-- **Saída:** `bdd/$ARGUMENTS.feature`.
+- **Caso informado:** `$ARGUMENTS`. Abaixo, `<caso>` é esse nome. Se veio vazio (por exemplo, quando a skill é acionada sem argumento) ou se `case/<caso>.md` não existe, liste os arquivos de `case/` e pergunte qual usar.
+- **Entrada:** `case/<caso>.md`.
+- **Saída:** `bdd/<caso>.feature`.
 
 ## Procedimento
 
 1. **Leia o requisito inteiro** e liste para o usuário, antes de escrever o Gherkin:
    - **Atores e estados** mencionados.
    - **Regras**, numeradas como R1, R2, …
-   - **Precedências:** quando duas regras podem valer ao mesmo tempo, qual vence? Regras legais ou contratuais costumam vencer regras operacionais, mas **confirme no texto**: não presuma.
+   - **Precedências:** quando duas regras podem valer ao mesmo tempo, qual vence? Tire a resposta **do texto**. Se o texto não disser, isso é uma ambiguidade: não presuma.
    - **Ambiguidades:** tudo o que o texto não define (unidades, arredondamento, limites inclusivos ou exclusivos, calendário, fuso, moeda, o que acontece no erro).
 2. **Para cada ambiguidade, escolha uma interpretação e marque-a como `[PROPOSTA]`** num comentário Gherkin (`# [PROPOSTA] ...`). Nunca esconda uma decisão sua como se fosse do requisito.
 3. **Escreva o `.feature`:**
@@ -41,4 +42,4 @@ Ao terminar, **pare** e peça ao humano que revise o `.feature`, em especial cad
 
 A aprovação formal da spec **ainda não** acontece aqui: ela vem ao fim da fase 2, quando o humano revisa o BDD e os diagramas juntos (ver `/andaime-clupir`). Se o projeto usa os gates do plugin (pasta `.andaime/` existe), o hook bloqueia escrita em `src/` e `tests/` até essa aprovação.
 
-Próximo passo sugerido: `/andaime-clupir $ARGUMENTS`.
+Próximo passo sugerido: `/andaime-clupir <caso>`.

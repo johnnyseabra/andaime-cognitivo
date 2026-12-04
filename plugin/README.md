@@ -24,7 +24,14 @@ No Claude Code:
 /plugin install andaime-cognitivo@andaime-cognitivo
 ```
 
-Para testar localmente, a partir de um clone, troque o primeiro comando por `/plugin marketplace add ./caminho/do/clone`.
+Variações do primeiro comando:
+
+- a partir de um clone local: `/plugin marketplace add ./caminho/do/clone`;
+- a partir de uma branch que ainda não está na `main`: `/plugin marketplace add johnnyseabra/andaime-cognitivo#nome-da-branch`.
+
+Depois de instalado, as skills aparecem no menu `/`. O nome completo de cada uma leva o prefixo do plugin (`/andaime-cognitivo:andaime-bdd`); o nome curto (`/andaime-bdd`) funciona quando nenhum outro comando usa o mesmo nome. Se o curto não for reconhecido, use o completo.
+
+O hook precisa de `node` (18+) no PATH: veja [Gates](#gates-opt-in).
 
 ## Gates (opt-in)
 
@@ -44,6 +51,8 @@ Crie esses arquivos num terminal seu, fora da conversa com o agente: o hook bloq
 | Sem `spec-aprovada` | escrita em `src/` e `tests/` (BDD e diagramas continuam livres) |
 | Com `spec-aprovada` | escrita em `bdd/` e `diagram-as-code/`: a spec aprovada fica congelada. Para mudá-la, apague `spec-aprovada`, volte à fase 1 ou 2 e aprove de novo |
 | Com `testes-travados` | escrita em `tests/` |
+
+Nas ferramentas de arquivo (Write, Edit, NotebookEdit) o bloqueio é exato. Em Bash e PowerShell ele depende de uma análise aproximada do comando, descrita no fim desta seção.
 
 Detalhes:
 

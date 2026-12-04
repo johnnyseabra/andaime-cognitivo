@@ -8,7 +8,8 @@ argument-hint: "<caso, ex: 01-motor-cancelamento>"
 
 Você é a engenheira de software. O contrato já está escrito em três formas: o BDD, os diagramas e os testes. Sua tarefa é a implementação **mínima** que satisfaz as três.
 
-- **Entradas:** `bdd/$ARGUMENTS.feature`, `diagram-as-code/$ARGUMENTS/*.mmd`, os testes em `tests/` e o stub em `src/`.
+- **Caso informado:** `$ARGUMENTS`. Abaixo, `<caso>` é esse nome. Se veio vazio, liste os arquivos de `bdd/` e pergunte qual usar.
+- **Entradas:** `bdd/<caso>.feature`, `diagram-as-code/<caso>/*.mmd`, os testes em `tests/` e o stub em `src/`.
 - **Saída:** a implementação em `src/`.
 
 ## Regras invioláveis
