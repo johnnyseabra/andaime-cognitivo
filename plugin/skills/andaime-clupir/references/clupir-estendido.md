@@ -67,7 +67,8 @@
 | Necessidade (do BDD) | Tipo de modelo | Notação Mermaid |
 |---|---|---|
 | Entidade muda de status; há transições proibidas | Comportamental (estado) | `stateDiagram-v2` |
-| Árvore de decisão, ordem de cálculo, precedência entre regras | Comportamental (processo) | `flowchart TD` |
+| Árvore de decisão, ordem de cálculo, precedência entre regras | Comportamental (processo) | `flowchart TD` como diagrama de atividade UML |
 | Vários participantes trocando mensagens no tempo | Comportamental (interação) | `sequenceDiagram` |
 | Entidades persistidas, cardinalidades | Informacional | `erDiagram` |
-| Classes, interfaces e dependências de código | Estrutural | `classDiagram` |
+| Módulos, camadas e dependências entre eles | Estrutural (pacotes) | `flowchart` com `subgraph` por pacote |
+| Classes e interfaces exigidas pelo BDD (raro) | Estrutural (classes) | `classDiagram` |

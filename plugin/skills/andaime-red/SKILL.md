@@ -26,7 +26,7 @@ Você é a engenheira de testes. Você escreve **testes e um stub**, nunca a imp
 2. **Testes:**
    - **Um teste por cenário**, com o id do critério no nome ou numa marca (ex.: `test_ac3_...` ou `@pytest.mark.ac("AC3")`). Para `Esquema do Cenário`, use teste parametrizado com as linhas de `Exemplos`.
    - Os valores esperados saem **dos passos do BDD**, não de um cálculo seu. Se um valor esperado não está no BDD, isso é lacuna da spec: aponte, não invente.
-   - **Cubra cada ramo dos diagramas:** todo `<<choice>>`, losango e estado final precisa de ao menos um teste. Mostre a tabela ramo → teste.
+   - **Cubra cada ramo dos diagramas:** todo `<<choice>>`, losango de decisão, nó final e estado final precisa de ao menos um teste. Mostre a tabela ramo → teste.
    - Para valores monetários ou com ponto flutuante, use tolerância explícita (`pytest.approx(..., abs=0.01)`), nunca `==` direto.
 3. **Prove o RED, rodando a suíte.** O resultado precisa ser: **todos os testes falham por `NotImplementedError`**.
    - Falha por `ImportError`, `SyntaxError`, fixture quebrada ou asserção errada **não** é RED válido: corrija e rode de novo.
