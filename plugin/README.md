@@ -29,7 +29,9 @@ Variações do primeiro comando:
 - a partir de um clone local: `/plugin marketplace add ./caminho/do/clone`;
 - a partir de uma branch que ainda não está na `main`: `/plugin marketplace add johnnyseabra/andaime-cognitivo#nome-da-branch`.
 
-Depois de instalado, as skills aparecem no menu `/`. O nome completo de cada uma leva o prefixo do plugin (`/andaime-cognitivo:andaime-bdd`); o nome curto (`/andaime-bdd`) funciona quando nenhum outro comando usa o mesmo nome. Se o curto não for reconhecido, use o completo.
+Depois de instalado, as skills aparecem no menu `/`. O nome completo de cada uma leva o prefixo do plugin (`/andaime-cognitivo:andaime-bdd`). O nome curto (`/andaime-bdd`) deve funcionar quando nenhum outro comando usa o mesmo nome; se não for reconhecido, use o completo.
+
+As skills esperam esta estrutura na raiz do projeto: `case/` (requisitos brutos), `bdd/`, `diagram-as-code/`, `src/` e `tests/`, como no boilerplate deste repositório.
 
 O hook precisa de `node` (18+) no PATH: veja [Gates](#gates-opt-in).
 
@@ -50,9 +52,11 @@ Crie esses arquivos num terminal seu, fora da conversa com o agente: o hook bloq
 | Sempre | o agente escrever ou apagar qualquer coisa em `.andaime/` |
 | Sem `spec-aprovada` | escrita em `src/` e `tests/` (BDD e diagramas continuam livres) |
 | Com `spec-aprovada` | escrita em `bdd/` e `diagram-as-code/`: a spec aprovada fica congelada. Para mudá-la, apague `spec-aprovada`, volte à fase 1 ou 2 e aprove de novo |
-| Com `testes-travados` | escrita em `tests/` |
+| Com `testes-travados` | escrita em `tests/`. Para mexer nos testes de novo, apague `testes-travados`, volte à fase 3 e trave outra vez depois de revisar |
 
 Nas ferramentas de arquivo (Write, Edit, NotebookEdit) o bloqueio é exato. Em Bash e PowerShell ele depende de uma análise aproximada do comando, descrita no fim desta seção.
+
+**Se o gate bloquear algo legítimo** (um falso positivo da análise de comandos), rode o comando você mesmo, num terminal seu: o hook só vale para as ferramentas do agente. Se acontecer com frequência, abra uma issue com o comando que foi bloqueado.
 
 Detalhes:
 
@@ -61,7 +65,7 @@ Detalhes:
 - **Falha fechada:** com `.andaime/` presente, um `config.json` inválido ou um erro interno do hook bloqueiam as escritas (comandos só de leitura continuam passando no caso do config) e a mensagem diz o motivo.
 - **Requisito:** o hook roda com `node` (18+), que precisa estar no PATH. Sem Node o Claude Code não consegue executar o hook e **os gates ficam desligados**; confira com `node --version` antes de usar.
 
-Para usar outros diretórios, crie `.andaime/config.json`. Cada chave aceita um texto ou uma lista de caminhos relativos à raiz; `spec` e `diagrams` aceitam lista vazia para desligar o congelamento:
+Para proteger outros diretórios, crie `.andaime/config.json`. Cada chave aceita um texto ou uma lista de caminhos relativos à raiz; `spec` e `diagrams` aceitam lista vazia para desligar o congelamento. O config muda só o que o hook protege: as skills continuam lendo e escrevendo em `case/`, `bdd/`, `diagram-as-code/`, `src/` e `tests/`, então, se trocar os diretórios, diga ao agente onde fica cada coisa.
 
 ```json
 {"src": "app", "tests": ["spec", "e2e"], "spec": "features", "diagrams": "docs/diagramas"}
@@ -78,4 +82,4 @@ node --test plugin/hooks/
 ## Referência
 
 - Seabra, J.; Silva, L. F. da. *Classifying Software Modeling Languages: The CLUPIR Model Approach*. IEEE Access, v. 13, 2025. DOI 10.1109/ACCESS.2025.3567005.
-- Série "Engenharia de Contexto": medium.com/@joaoseabra.
+- Série "Engenharia de Contexto", no Medium: [medium.com/@joaoseabra](https://medium.com/@joaoseabra).
